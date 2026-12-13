@@ -166,5 +166,5 @@ const IMG_EXT={"last_lantern":"jpg","vr_kasir": "jpg", "trophy": "jpg", "l_dipa"
 // Defensive archive cleanup: keep retired concept entries out of every rendered project list.
 DATA.projects = DATA.projects.filter(p => {
  const identity = `${p.id || ""} ${p.title || ""}`;
- return !/\\bkai\\b/i.test(identity);
+ return !/\bkai\b/i.test(identity);
 });
