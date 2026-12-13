@@ -148,7 +148,6 @@ DATA.cases.forEach(c=>{const v=caseEn[c.id];if(v){[c.ctx,c.challenge,c.decisions
 const toakala=DATA.projects.find(p=>p.id==="toakala");
 if(toakala){toakala.role="Project Manager";toakala.status="In Development (last reported)";toakala.desc="An Android 3D puzzle-adventure game inspired by the Toakala folklore of Maros, created for cultural education and preservation. Last reported progress: Levels 1 and 2 completed; Level 3 in development.";toakala.descId="Game petualangan puzzle 3D Android yang mengangkat cerita rakyat Toakala dari Maros untuk edukasi dan pelestarian budaya. Status terakhir yang tercatat: Level 1 dan 2 selesai; Level 3 masih dikembangkan.";}
 const pilah=DATA.projects.find(p=>p.id==="pilah-bumi");if(pilah){pilah.role="";pilah.status="";pilah.desc="A first-person, semi-open educational game set on Pulau Sanane, focused on exploration, collecting, sorting, and waste management.";pilah.descId="Game edukasi first-person semi-open di Pulau Sanane dengan aktivitas eksplorasi, pengumpulan, pemilahan, dan pengelolaan sampah.";}
-const kai=DATA.projects.find(p=>p.id==="kai-concept");if(kai){kai.desc="A sci-fi desert game concept featuring semi-open-world exploration, a companion/support loop, and conflict with a corporation. Presented as a concept, not a completed game.";kai.descId=kai.desc;}
 const cafe=DATA.projects.find(p=>p.id==="cafe-management");if(cafe){cafe.desc="A web-based cafe management system concept and prototype covering cashier operations, transactions, ingredient stock, expenses, reports, and cash closing. Production readiness still requires final operational verification.";cafe.descId="Sistem manajemen kafe berbasis web untuk operasional kasir, transaksi, stok bahan, pengeluaran, laporan, dan penutupan kas. Kesiapan produksi masih memerlukan verifikasi operasional akhir.";}
 const blenderCase=DATA.cases.find(c=>c.id==="blender-learning");if(blenderCase)blenderCase.projectId="legacy-project-2";
 DATA.projects.forEach(p=>{if(p.year==="Year to confirm")p.year="";if(p.role==="Role to confirm")p.role="";if(p.status==="Details to confirm")p.status="";});
@@ -164,3 +163,8 @@ DATA.projects.forEach(p=>{
 });
 
 const IMG_EXT={"last_lantern":"jpg","vr_kasir": "jpg", "trophy": "jpg", "l_dipa": "jpg", "l_msv": "jpg", "l_mager": "jpg", "l_pmm": "jpg", "l_musti": "jpg", "t_ai": "jpg", "t_ae": "jpg", "t_bl": "jpg", "t_maya": "jpg", "t_cc": "jpg", "a1": "jpg", "a2": "jpg", "b1": "jpg", "b2": "jpg", "b3": "jpg", "v0": "jpg", "v1": "jpg", "v2": "jpg", "v3": "jpg", "g1": "jpg", "g2": "jpg", "zaki": "jpg", "l_ave_ludum": "png"};
+// Defensive archive cleanup: keep retired concept entries out of every rendered project list.
+DATA.projects = DATA.projects.filter(p => {
+ const identity = `${p.id || ""} ${p.title || ""}`;
+ return !/\bkai\b/i.test(identity);
+});
