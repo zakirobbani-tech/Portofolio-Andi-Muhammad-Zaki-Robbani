@@ -54,4 +54,48 @@ DATA.lab="Blender adalah jalur belajar & pembangunan portfolio yang sedang berja
 DATA.experience=[DATA.experience[3],DATA.experience[4],DATA.experience[0],DATA.experience[2],DATA.experience[1]];
 DATA.experience[0].desc="Koordinasi timeline, RAB/proposal, pembagian tugas ke programmer & artist, pemantauan progres, komunikasi dengan klien/stakeholder, evaluasi hasil art, scope/fitur, revisi/change request, laporan & presentasi, serta kerja dengan GDD.";
 DATA.experience[2].title="Video Editor";
+/* ---- LPDP sign-language animation case study ---- */
+DATA.projects.push({
+  cat:"Animasi",
+  icon:"🤟",
+  img:"assets/projects/sign-language-thumbnail.webp",
+  title:"3D Sign Language Animation – VR Project",
+  tools:"DeepMotion Studio · Blender",
+  desc:"Contributed as a 3D Animation Artist to an LPDP-supported VR-related project focused on sign language animation content. The work involved refining motion-captured character animations using DeepMotion Studio and Blender, with particular attention to hand and finger positioning, mesh intersections, and overall animation quality across 75 different animation clips.",
+  projectContext:"LPDP – Indonesian Government-Supported Project",
+  projectType:"3D Character Animation",
+  projectScope:"75 Different Animation Clips",
+  role:"3D Animation Artist",
+  contentType:"Sign Language Content",
+  video:"assets/projects/sign-language-preview.mp4",
+  videoAvailable:true,
+  poster:"assets/projects/sign-language-thumbnail.webp",
+  animationProcess:[
+    "Processed motion-captured character animation using DeepMotion Studio.",
+    "Reviewed and refined animation results in Blender.",
+    "Adjusted hand and finger positioning and corrected mesh intersections.",
+    "Refined character movement quality across the animation clips."
+  ],
+  technicalChallenges:[
+    "Maintaining accurate hand and finger placement during character movement.",
+    "Correcting mesh intersections and unwanted penetration.",
+    "Improving motion consistency and visual quality across 75 separate clips."
+  ],
+  contributions:[
+    "Refined motion-captured character animations.",
+    "Corrected hand and finger positioning.",
+    "Fixed mesh intersections and animation artifacts.",
+    "Improved character movement quality.",
+    "Worked across 75 different animation clips using DeepMotion Studio and Blender."
+  ],
+  galleryPaths:[],
+  plannedAssets:[
+    "assets/projects/sign-language-preview.mp4",
+    "assets/projects/sign-language-thumbnail.webp",
+    "assets/projects/sign-language-vr/workflow-01.webp",
+    "assets/projects/sign-language-vr/workflow-02.webp",
+    "assets/projects/sign-language-vr/final-render.webp"
+  ]
+});
+
 const IMG_EXT={"last_lantern":"jpg","vr_kasir": "jpg", "trophy": "jpg", "l_dipa": "jpg", "l_msv": "jpg", "l_mager": "jpg", "l_pmm": "jpg", "l_musti": "jpg", "t_ai": "jpg", "t_ae": "jpg", "t_bl": "jpg", "t_maya": "jpg", "t_cc": "jpg", "a1": "jpg", "a2": "jpg", "b1": "jpg", "b2": "jpg", "b3": "jpg", "v0": "jpg", "v1": "jpg", "v2": "jpg", "v3": "jpg", "g1": "jpg", "g2": "jpg", "zaki": "jpg", "l_ave_ludum": "png"};
