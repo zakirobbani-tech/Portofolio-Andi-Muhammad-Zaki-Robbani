@@ -1,0 +1,15 @@
+(function(){
+ const translations={
+  "About":"Tentang","Capabilities":"Kapabilitas","Case Notes":"Catatan Kasus","Experience":"Pengalaman","3D Lab":"Lab 3D","Skills":"Keahlian","Project Archive":"Arsip Proyek","Contact":"Kontak",
+  "View Case Notes":"Lihat Catatan Kasus","Contact Me":"Hubungi Saya","View Project":"Lihat Proyek","Read Case Note":"Baca Catatan Kasus","View Related Project":"Lihat Proyek Terkait","Video Preview":"Pratinjau Video",
+  "About / Professional Focus":"Tentang / Fokus Profesional","About & Focus":"Profil & Fokus","Production Capabilities":"Kapabilitas Produksi","Selected Case Notes":"Pilihan Catatan Kasus","Case Notes":"Catatan Kasus","Skills & Tools":"Keahlian & Tools","Career Timeline":"Linimasa Karier","Experience":"Pengalaman","Selected Work & Archive":"Karya Pilihan & Arsip","Project Archive":"Arsip Proyek","Let's Collaborate":"Mari Berkolaborasi","Contact":"Kontak",
+  "Game Producer":"Produser Game","Game Development Project Manager":"Manajer Proyek Pengembangan Game","Key responsibilities":"Tanggung jawab utama","Problem / Challenge":"Masalah / Tantangan","My Role":"Peran Saya","Process":"Proses","Decisions & Solutions":"Keputusan & Solusi","Tools Used":"Tools yang Digunakan","Lessons Learned":"Pembelajaran",
+  "In Development":"Dalam Pengembangan","Concept":"Konsep","Prototype / Testing":"Prototipe / Pengujian","Status to Confirm":"Status Perlu Dikonfirmasi","Details to Confirm":"Detail Perlu Dikonfirmasi","Completed":"Selesai"
+ };
+ const reverse=Object.fromEntries(Object.entries(translations).map(([a,b])=>[b,a]));
+ let current="en";try{current=localStorage.getItem("zr-language")||"en"}catch(e){}
+ function t(en,id){return current==="id"?(id||translations[en]||en):en}
+ function translate(root){if(!root)return;const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);nodes.forEach(n=>{const raw=n.nodeValue,trim=raw.trim();if(!trim)return;const next=current==="id"?(translations[trim]||trim):(reverse[trim]||trim);if(next!==trim)n.nodeValue=raw.replace(trim,next)});root.querySelectorAll("[aria-label]").forEach(el=>{const v=el.getAttribute("aria-label");if(current==="id"&&translations[v])el.setAttribute("aria-label",translations[v]);else if(current==="en"&&reverse[v])el.setAttribute("aria-label",reverse[v])})}
+ function mount(){const group=document.getElementById("langSwitch");if(!group)return;group.querySelectorAll("button[data-lang]").forEach(b=>{b.setAttribute("aria-pressed",String(b.dataset.lang===current));b.onclick=()=>{current=b.dataset.lang;try{localStorage.setItem("zr-language",current)}catch(e){}location.reload()}});document.documentElement.lang=current;document.title=current==="id"?"Andi Muhammad Zaki Robbani — Produser Game | ZR / Field Notes":"Andi Muhammad Zaki Robbani — Game Producer | ZR / Field Notes"}
+ window.ZR_I18N={t,lang:()=>current,apply:translate,mount};
+})();
