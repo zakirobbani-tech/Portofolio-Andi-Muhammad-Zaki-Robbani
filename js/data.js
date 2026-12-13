@@ -153,4 +153,14 @@ const cafe=DATA.projects.find(p=>p.id==="cafe-management");if(cafe){cafe.desc="A
 const blenderCase=DATA.cases.find(c=>c.id==="blender-learning");if(blenderCase)blenderCase.projectId="legacy-project-2";
 DATA.projects.forEach(p=>{if(p.year==="Year to confirm")p.year="";if(p.role==="Role to confirm")p.role="";if(p.status==="Details to confirm")p.status="";});
 
+
+DATA.bio2En="I prepare scopes, timelines, and project documentation, then coordinate programmers and artists toward clear deliverables. MAGER is a community leadership experience that complements—not defines—this personal portfolio.";
+DATA.projects.forEach(p=>{
+ if(p.title==="2D Animator"){p.descId=p.desc;p.desc="Developing and animating dynamic visual elements, including animal characters and natural effects such as water, smoke, and fire, with attention to smooth and believable motion.";}
+ if(p.title==="3D Animator"){p.descId=p.desc;p.desc="3D character animation studies covering facial expressions, walking cycles, and bouncing-ball motion, using rigging and timing, spacing, and weight principles.";}
+ if(p.title==="Video Editor — Musti Musik"){p.descId=p.desc;p.desc="Editing piano-focused YouTube and TikTok content through visual arrangement, audio synchronization, and supporting elements shaped around musical rhythm.";}
+ if(p.title==="Bubble Maze (Skripsi)"){p.descId=p.desc;p.desc="An underwater-themed 3D educational mathematics game for elementary school students, featuring environment visuals, UI design, and interactive animation.";}
+ if(p.title==="VR Kasir"){p.descId=p.desc;p.desc="A VR cashier project where the listed contribution focuses on project coordination, task allocation, progress monitoring, and managing project requirements.";}
+});
+
 const IMG_EXT={"last_lantern":"jpg","vr_kasir": "jpg", "trophy": "jpg", "l_dipa": "jpg", "l_msv": "jpg", "l_mager": "jpg", "l_pmm": "jpg", "l_musti": "jpg", "t_ai": "jpg", "t_ae": "jpg", "t_bl": "jpg", "t_maya": "jpg", "t_cc": "jpg", "a1": "jpg", "a2": "jpg", "b1": "jpg", "b2": "jpg", "b3": "jpg", "v0": "jpg", "v1": "jpg", "v2": "jpg", "v3": "jpg", "g1": "jpg", "g2": "jpg", "zaki": "jpg", "l_ave_ludum": "png"};
