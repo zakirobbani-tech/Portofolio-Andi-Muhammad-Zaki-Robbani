@@ -122,4 +122,9 @@ DATA.projects.push({
   ]
 });
 
+
+DATA.projects.forEach((p,i)=>{p.id=p.id||(p.title==="3D Sign Language Animation – VR Project"?"sign-language-vr":"legacy-project-"+i);});
+const signProject=DATA.projects.find(p=>p.id==="sign-language-vr");
+if(signProject){signProject.year="2026";signProject.role="3D Animation Artist";signProject.status="Completed";signProject.descId="Berkontribusi sebagai 3D Animation Artist pada konten animasi bahasa isyarat untuk proyek terkait VR yang didukung LPDP. Pekerjaan mencakup penyempurnaan animasi karakter hasil motion capture menggunakan DeepMotion Studio dan Blender, dengan perhatian pada posisi tangan dan jari, mesh intersection, serta kualitas gerak pada 75 klip animasi.";}
+
 const IMG_EXT={"last_lantern":"jpg","vr_kasir": "jpg", "trophy": "jpg", "l_dipa": "jpg", "l_msv": "jpg", "l_mager": "jpg", "l_pmm": "jpg", "l_musti": "jpg", "t_ai": "jpg", "t_ae": "jpg", "t_bl": "jpg", "t_maya": "jpg", "t_cc": "jpg", "a1": "jpg", "a2": "jpg", "b1": "jpg", "b2": "jpg", "b3": "jpg", "v0": "jpg", "v1": "jpg", "v2": "jpg", "v3": "jpg", "g1": "jpg", "g2": "jpg", "zaki": "jpg", "l_ave_ludum": "png"};
